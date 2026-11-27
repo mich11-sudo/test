@@ -5,6 +5,8 @@ on:
     branches: 
       - main
 
+permissions:
+  id-token: write
 jobs:
   plan:
     name: plan
@@ -17,22 +19,8 @@ jobs:
       
       - uses: aws-actions/configure-aws-credentials@v6.3.0
         with:
-         permissions:
-  id-token: write
-jobs:
-  run_job_with_aws:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v6.3.1
-        with:
           role-to-assume: arn:aws:iam::787685746960:role/github-oidc
           aws-region: eu-north-1
-      # - name: Additional steps
-      #   run: |
-      #     aws sts get-caller-identity
-      #     aws-region: eu-north-1
-
       - name: Terraform init
         run: |
           terraform init
