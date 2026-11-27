@@ -17,12 +17,28 @@ jobs:
       
       - uses: aws-actions/configure-aws-credentials@v6.3.0
         with:
-          aws-access-key-id: ${{ secrets.ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.SECRET_KEY_VALUE }}
+         permissions:
+  id-token: write
+jobs:
+  run_job_with_aws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::787685746960:role/github-oidc
           aws-region: eu-north-1
+      # - name: Additional steps
+      #   run: |
+      #     aws sts get-caller-identity
+      #     aws-region: eu-north-1
+
       - name: Terraform init
         run: |
           terraform init
       - name: Terraform plan
         run: |
           terraform plan
+      - name: Terraform apply
+        run: |
+          terraform apply
